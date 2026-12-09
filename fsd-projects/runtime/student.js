@@ -95,8 +95,29 @@ function handleProjectileCollisions() {
 
 function handleHallebotGenericCollisions() {
   // TODO 9: Handle collisions between Hallebot and game objects
+
+  for(var i = 0; i < gameObjects.length; i++){
+    var currentObject = gameObjects[i];
+    if(currentObject.type !== "platform"){
+      if(isGenericCollision(currentObject) === true){
+        handleHallebotGenericCollision(i)
+      }
+    }
+
+  }
+
 }
 
 function triggerLevelTransition() {
   // TODO 10: Transition to the next level or show win screen
+
+  currentLevelIndex++;
+  gameObjects = []; 
+  
+  if(currentLevelIndex >= LEVELS.length){
+    player.winConditionMet = true; 
+  } else{
+    currentLevel = LEVELS[currentLevelIndex]; 
+    generateLevel(); 
+  }
 }
